@@ -27,11 +27,12 @@
       "leadership director recognition awards",
     ],
     [
-      "Watch videos & podcasts",
+      "Zohran Mamdani",
       "Media",
-      "media.html",
-      "productions staff interviews youth mamdani video youtube",
+      "media.html#mamdani",
+      "featured video conversation interview gdlu productions",
     ],
+    ["Watch videos & podcasts", "Media", "media.html", "productions staff interviews youth video youtube"],
     [
       "Hospital programs",
       "Impact",

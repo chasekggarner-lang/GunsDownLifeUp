@@ -37,7 +37,7 @@
     }
 
     function revealSlide(slide) {
-      enter(slide.querySelectorAll(".frame > *"));
+      enter(slide.querySelectorAll(".frame > :not(.feature-player), .feature-player .btn"));
       run(slide.querySelector(".backdrop"), { scale: [1.025, 1] }, { duration: 0.5, ease });
     }
 

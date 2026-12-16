@@ -522,7 +522,7 @@ footer,
   background: var(--lime);
   position: absolute;
   inset: 0;
-  transform: scaleX(var(--progress, 0.3333));
+  transform: scaleX(var(--progress, 0.25));
   transform-origin: left;
   transition: transform 0.35s;
 }

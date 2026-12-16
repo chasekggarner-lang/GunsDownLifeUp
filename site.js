@@ -32,6 +32,7 @@ const hero = document.querySelector(".hero");
 if (hero) {
   const slides = [...hero.querySelectorAll(".slide")];
   const progress = hero.querySelector(".pagination");
+  const featuredLink = hero.querySelector(".featured-link");
   let index = 0;
   function advance(step) {
     index = (index + slides.length + step) % slides.length;
@@ -40,6 +41,7 @@ if (hero) {
       slide.classList.toggle("current", index === i);
       slide.setAttribute("aria-hidden", String(index !== i));
     });
+    featuredLink.hidden = index !== 0;
     progress.querySelector("span").textContent = String(index + 1).padStart(2, "0");
     progress.style.setProperty("--progress", (index + 1) / slides.length);
     hero.querySelector("[aria-live]").textContent =
@@ -48,7 +50,7 @@ if (hero) {
       " of " +
       slides.length +
       ". " +
-      slides[index].querySelector("h1,h2").textContent.replace(".", ". ");
+      slides[index].querySelector("h1,h2").textContent.replace(".", ". ").replace(/\s+/g, " ").trim();
   }
   hero.querySelectorAll("[data-step]").forEach((button) => {
     button.addEventListener("click", () => advance(Number(button.dataset.step)));
