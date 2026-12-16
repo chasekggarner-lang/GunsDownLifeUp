@@ -4,6 +4,7 @@
   if (!window.Motion) return;
   const { animate, hover, press, stagger, inView, scroll } = window.Motion;
   const preference = matchMedia("(prefers-reduced-motion: reduce)");
+  const compact = matchMedia("(max-width: 960px)");
   const ease = [0.2, 0.7, 0.25, 1];
   const spring = { type: "spring", stiffness: 430, damping: 31 };
 
@@ -19,14 +20,16 @@
 
     function enter(elements, distance = 16, duration = 0.42) {
       if (!elements.length) return;
-      run(
-        elements,
-        {
-          opacity: [0, 1],
-          transform: ["translateY(" + distance + "px)", "translateY(0px)"],
-        },
-        { duration, ease, delay: stagger(0.055) },
-      );
+      // Keep copy readable on phones even if a browser suspends animation mid-scroll.
+      const small = compact.matches;
+      const offset = small ? distance * 0.5 : distance;
+      const keyframes = { transform: ["translateY(" + offset + "px)", "translateY(0px)"] };
+      if (!small) keyframes.opacity = [0, 1];
+      run(elements, keyframes, {
+        duration: small ? duration * 0.75 : duration,
+        ease,
+        delay: stagger(small ? 0.03 : 0.055),
+      });
     }
 
     function observe(element, attribute, callback) {

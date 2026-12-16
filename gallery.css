@@ -214,3 +214,35 @@
     transition: none;
   }
 }
+
+@media (max-width: 740px) {
+  .photos .zoom:not(:first-child) .gallery-label {
+    min-height: 5rem;
+    padding: 2rem 0.7rem 0.7rem;
+    align-items: flex-end;
+    font-size: clamp(0.88rem, 3.7vw, 1.05rem);
+    background: linear-gradient(transparent, #060706e8);
+  }
+  .photos .zoom:not(:first-child) .circle {
+    top: 0.55rem;
+    right: 0.55rem;
+    width: 2.05rem;
+    height: 2.05rem;
+  }
+  .photos .zoom:not(:first-child) .icon {
+    width: 1rem;
+  }
+  .viewer.gallery-open[open] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gallery-open .viewer-head {
+    gap: 0.65rem;
+  }
+  .gallery-open #viewer-title {
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+  }
+  .gallery-open .original {
+    font-size: 0.875rem;
+  }
+}

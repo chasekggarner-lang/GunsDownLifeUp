@@ -223,9 +223,7 @@
   .bar:has(.finder-open) .involve {
     padding-inline: 0.8rem;
   }
-  .bar .involve .icon {
-    display: none;
-  }
+
   .bar:has(.finder-open) {
     gap: 0.12rem;
   }

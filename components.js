@@ -16,7 +16,12 @@
     cursor.className = "nav-cursor";
     cursor.setAttribute("aria-hidden", "true");
     menu.append(cursor);
+    const desktop = matchMedia("(min-width: 961px)");
     const move = (link) => {
+      if (!desktop.matches) {
+        cursor.removeAttribute("style");
+        return;
+      }
       cursor.style.opacity = link ? "1" : "0";
       if (!link) return;
       cursor.style.width = link.offsetWidth + "px";
@@ -148,6 +153,19 @@
 
   function videoRail(grid) {
     const cards = [...grid.querySelectorAll(".clip")];
+    const row = grid.previousElementSibling;
+    const channel = row?.querySelector(".btn");
+    if (cards.length < 2 || !channel) return;
+    // Start with every program visible. Keep swipe browsing available by choice.
+    const switcher = document.createElement("button");
+    switcher.type = "button";
+    switcher.className = "video-mode";
+    const carouselIcon = svg('<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M1 7v10m22-10v10"/>');
+    const listIcon = svg('<path d="M4 6h16M4 12h16M4 18h16"/>');
+    const actions = document.createElement("div");
+    actions.className = "video-actions";
+    actions.append(channel, switcher);
+    row.append(actions);
     const tools = document.createElement("div");
     tools.className = "rail-tools";
     tools.innerHTML = `<span class="rail-meter" aria-hidden="true"></span>
@@ -175,6 +193,14 @@
         behavior: reduced.matches ? "instant" : "smooth",
       });
     }
+    function setMode(swipe) {
+      grid.classList.toggle("swipe-mode", swipe);
+      switcher.innerHTML = swipe ? listIcon + "List view" : carouselIcon + "Swipe view";
+      grid.scrollLeft = 0;
+      update();
+    }
+    switcher.addEventListener("click", () => setMode(!grid.classList.contains("swipe-mode")));
+    setMode(false);
     prev.addEventListener("click", () => go(active - 1));
     next.addEventListener("click", () => go(active + 1));
     grid.addEventListener("scroll", update, { passive: true });
