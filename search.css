@@ -1,0 +1,232 @@
+.bar:has(.finder-open) {
+  gap: clamp(0.8rem, 1.55vw, 1.75rem);
+}
+.bar:has(.finder-open) nav {
+  margin-inline: auto;
+}
+.finder-open,
+.finder-entry,
+.finder-help,
+.finder-close,
+#finder-list a {
+  display: flex;
+  align-items: center;
+}
+.finder-open,
+.finder-close {
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 5rem;
+}
+.finder-open {
+  gap: 0.52rem;
+  color: #f5f6f2;
+  border: 1px solid #ffffff42;
+  padding: 0 0.9rem;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+.finder-open:hover,
+.finder-close:hover {
+  color: var(--lime);
+  background: #ffffff10;
+}
+.finder-open svg,
+.finder-entry svg {
+  height: 1.24rem;
+  width: 1.24rem;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: none;
+  flex: none;
+}
+.finder-open kbd {
+  font:
+    600 0.82rem "DM Sans",
+    sans-serif;
+}
+.finder {
+  position: fixed;
+  top: min(13dvh, 8rem);
+  margin: 0 auto;
+  width: min(37rem, 94vw);
+  max-height: 81dvh;
+  border: 1px solid #ffffff22;
+  border-radius: 1.2rem;
+  background: #131512;
+  color: white;
+  box-shadow: 0 25px 100px #0008;
+}
+.finder[open] {
+  display: flex;
+  flex-direction: column;
+  animation: finder-in 0.22s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.finder::backdrop {
+  background: #030502aa;
+  backdrop-filter: blur(8px);
+}
+@keyframes finder-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+  }
+}
+.finder-entry {
+  gap: 1rem;
+  padding: 0.9rem 0.85rem 0.9rem 1.45rem;
+  color: var(--lime);
+  border-bottom: 1px solid #ffffff20;
+}
+.finder-entry input {
+  flex: 1;
+  width: 0;
+  font:
+    600 1.2rem "DM Sans",
+    sans-serif;
+  letter-spacing: -0.025em;
+  outline: none;
+  background: none;
+  border: 0;
+  color: white;
+  caret-color: var(--lime);
+}
+.finder-entry input::placeholder {
+  color: #bcc0b6;
+}
+.finder-entry:focus-within {
+  border-bottom-color: var(--lime);
+}
+.finder-close {
+  color: white;
+}
+.finder-heading {
+  padding: 1.25rem 1.45rem 0.65rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 750;
+  color: var(--lime);
+}
+#finder-list {
+  padding: 0 0.65rem;
+  max-height: min(22rem, 48dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #666a61 transparent;
+}
+#finder-list a {
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.25rem;
+  font-weight: 650;
+  padding: 0.75rem 0.8rem;
+  border-radius: 0.62rem;
+}
+#finder-list a[aria-selected="true"] {
+  color: var(--ink);
+  background: var(--lime);
+}
+#finder-list small {
+  font-size: 0.82rem;
+  white-space: nowrap;
+  font-weight: 550;
+  color: #b1b6ac;
+}
+#finder-list [aria-selected="true"] small {
+  color: #263412;
+}
+#finder-list mark {
+  color: var(--lime);
+  background: none;
+}
+#finder-list [aria-selected="true"] mark {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.finder-help {
+  border-top: 1px solid #ffffff20;
+  margin-top: 0.65rem;
+  color: #c5c8c0;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  padding: 0.9rem 1.35rem;
+}
+.finder-help kbd {
+  border: 1px solid #ffffff38;
+  padding: 0.04rem 0.35rem;
+  border-radius: 0.28rem;
+  font: inherit;
+  color: white;
+}
+.finder-help kbd:nth-child(n + 3) {
+  margin-left: 0.7rem;
+}
+.finder-empty {
+  padding: 1.25rem 1.45rem 2rem;
+  color: #dbded7;
+}
+@media (max-width: 1150px) {
+  .finder-open {
+    padding: 0;
+  }
+  .finder-open kbd {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .bar:has(.finder-open) nav {
+    margin: 0;
+  }
+  .finder-open {
+    margin-left: auto;
+    border: none;
+  }
+  .bar:has(.finder-open) .involve {
+    margin-left: 0;
+  }
+}
+@media (max-width: 600px) {
+  .finder {
+    top: 5dvh;
+    max-height: 88dvh;
+  }
+  .finder-help {
+    display: none;
+  }
+  .finder-entry {
+    gap: 0.65rem;
+    padding: 0.6rem 0.5rem 0.6rem 1rem;
+  }
+  .finder-entry input {
+    font-size: 1rem;
+  }
+  #finder-list {
+    max-height: 53dvh;
+    margin-bottom: 0.7rem;
+  }
+  #finder-list a {
+    font-size: 0.95rem;
+  }
+  #finder-list small {
+    font-size: 0.75rem;
+  }
+  .bar:has(.finder-open) {
+    gap: 0.38rem;
+  }
+}
+@media (max-width: 355px) {
+  .bar:has(.finder-open) .involve {
+    padding-inline: 0.8rem;
+  }
+  .bar .involve .icon {
+    display: none;
+  }
+  .bar:has(.finder-open) {
+    gap: 0.12rem;
+  }
+}

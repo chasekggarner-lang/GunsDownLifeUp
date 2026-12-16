@@ -1,0 +1,113 @@
+.schedule {
+  border: 0;
+  min-inline-size: 0;
+  margin-top: 1.8rem;
+}
+.schedule legend {
+  padding: 0;
+  font-size: 1.125rem;
+  letter-spacing: -0.025em;
+  font-weight: 750;
+}
+.schedule p {
+  color: var(--gray);
+}
+.schedule-options {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.85rem 0 0.45rem;
+}
+.schedule-options::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc((100% - 1rem) / 3);
+  border-radius: 0.6rem;
+  background: var(--lime);
+  transform: translateX(calc(var(--slot) * (100% + 0.5rem)));
+  transition: transform 280ms cubic-bezier(0.22, 0.83, 0.25, 1.04);
+}
+.schedule-options label {
+  position: relative;
+  display: grid;
+  text-align: center;
+  padding: 0.65rem 0.15rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  cursor: pointer;
+  transition: border-color 160ms;
+}
+.schedule-options label:hover {
+  border-color: var(--gray);
+}
+.schedule-options label:has(:checked) {
+  border-color: transparent;
+}
+.schedule-options label:has(:checked)::after {
+  content: "";
+  position: absolute;
+  right: 10%;
+  bottom: 1.05rem;
+  width: 0.33rem;
+  height: 0.6rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(43deg);
+}
+.schedule-options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.schedule-options label:has(:focus-visible) {
+  outline: 3px solid #478dec;
+  outline-offset: 2px;
+}
+.schedule-options span {
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+  font-size: 0.813rem;
+  font-weight: 750;
+}
+.schedule-options strong {
+  font: 400 2rem/1 var(--display);
+  margin-top: 0.25rem;
+}
+.schedule-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.schedule-save span {
+  text-decoration: underline;
+  text-decoration-color: #89b632;
+  text-underline-offset: 0.23em;
+}
+.schedule-save:hover span {
+  text-decoration-color: currentColor;
+}
+.schedule + .info {
+  border-top: 1px solid var(--line);
+  padding-top: 1.4rem;
+  margin-block: 1rem;
+}
+.schedule + .info > li:first-child {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .schedule-options::before,
+  .schedule-options label {
+    transition: none;
+  }
+}
+.schedule p span {
+  white-space: nowrap;
+}
